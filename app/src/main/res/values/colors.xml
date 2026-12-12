@@ -1,5 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand colors -->
+    <color name="primary">#16A34A</color>
+    <color name="primary_dark">#15803D</color>
+    <color name="primary_light">#DCFCE7</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Background and surface -->
+    <color name="background">#F5F7F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F0F4F2</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="text_hint">#9CA3AF</color>
+
+    <!-- Border -->
+    <color name="border">#E5E7EB</color>
+
+    <!-- Expiration status -->
+    <color name="status_fresh">#16A34A</color>
+    <color name="status_expiring">#CA8A04</color>
+    <color name="status_expired">#DC2626</color>
+
+    <color name="status_fresh_bg">#DCFCE7</color>
+    <color name="status_expiring_bg">#FEF3C7</color>
+    <color name="status_expired_bg">#FEE2E2</color>
+
+    <!-- Storage categories -->
+    <color name="storage_cool">#0EA5E9</color>
+    <color name="storage_freezer">#2563EB</color>
+    <color name="storage_medicine">#EC4899</color>
+    <color name="storage_dry">#D97706</color>
+
+    <!-- Basic colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
 </resources>

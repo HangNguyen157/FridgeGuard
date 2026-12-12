@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Brand colors -->
+    <color name="primary">#4ADE80</color>
+    <color name="primary_dark">#22C55E</color>
+    <color name="primary_light">#14532D</color>
+    <color name="on_primary">#052E16</color>
+
+    <!-- Background and surface -->
+    <color name="background">#121212</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="surface_variant">#292929</color>
+
+    <!-- Text colors -->
+    <color name="text_primary">#F9FAFB</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="text_hint">#6B7280</color>
+
+    <!-- Border -->
+    <color name="border">#374151</color>
+
+    <!-- Expiration status -->
+    <color name="status_fresh">#4ADE80</color>
+    <color name="status_expiring">#FACC15</color>
+    <color name="status_expired">#F87171</color>
+
+    <color name="status_fresh_bg">#14532D</color>
+    <color name="status_expiring_bg">#422006</color>
+    <color name="status_expired_bg">#450A0A</color>
+
+    <!-- Storage categories -->
+    <color name="storage_cool">#38BDF8</color>
+    <color name="storage_freezer">#60A5FA</color>
+    <color name="storage_medicine">#F472B6</color>
+    <color name="storage_dry">#FBBF24</color>
+
+</resources>

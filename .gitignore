@@ -1,0 +1,27 @@
+# Android Studio
+*.iml
+.idea/
+.gradle/
+.kotlin/
+
+# Local configuration
+local.properties
+keystore.properties
+.env
+.env.*
+
+# Build outputs
+**/build/
+*.apk
+*.aab
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys
+*.jks
+*.keystore
+
+# Operating system
+.DS_Store
+Thumbs.db

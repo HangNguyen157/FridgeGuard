@@ -9,11 +9,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
 
 import com.fridgeguard.app.database.dao.UserDAO;
 import com.fridgeguard.app.session.SessionManager;
-import com.fridgeguard.app.ui.auth.LoginActivity;
+import com.fridgeguard.app.ui.auth.WelcomeActivity;
 import com.fridgeguard.app.ui.home.HomeFragment;
+import com.fridgeguard.app.ui.profile.ProfileFragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -28,7 +30,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         sessionManager = new SessionManager(this);
-
         UserDAO userDAO = new UserDAO(this);
 
         if (!sessionManager.isLoggedIn()
@@ -37,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
         ) == null) {
 
             sessionManager.logout();
-            openLogin();
+            openWelcome();
             return;
         }
 
@@ -54,7 +55,12 @@ public class MainActivity extends AppCompatActivity {
 
             if (id == R.id.nav_inventory) {
 
-                showHome();
+                showFragment(new HomeFragment());
+                return true;
+
+            } else if (id == R.id.nav_profile) {
+
+                showFragment(new ProfileFragment());
                 return true;
 
             } else if (id == R.id.nav_recipe) {
@@ -64,25 +70,23 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_shopping) {
 
                 showPending("Đi chợ");
-
-            } else if (id == R.id.nav_profile) {
-
-                showPending("Cá nhân");
             }
 
             return false;
         });
 
         if (savedInstanceState == null) {
-            showHome();
+            showFragment(new HomeFragment());
         }
     }
 
-    private void showHome() {
+    private void showFragment(Fragment fragment) {
 
-        if (getSupportFragmentManager()
-                .findFragmentById(R.id.fragmentContainer)
-                instanceof HomeFragment) {
+        Fragment current = getSupportFragmentManager()
+                .findFragmentById(R.id.fragmentContainer);
+
+        if (current != null
+                && current.getClass() == fragment.getClass()) {
 
             return;
         }
@@ -91,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
                 .beginTransaction()
                 .replace(
                         R.id.fragmentContainer,
-                        new HomeFragment()
+                        fragment
                 )
                 .commit();
     }
@@ -131,11 +135,11 @@ public class MainActivity extends AppCompatActivity {
         ViewCompat.requestApplyInsets(root);
     }
 
-    private void openLogin() {
+    private void openWelcome() {
 
         Intent intent = new Intent(
                 this,
-                LoginActivity.class
+                WelcomeActivity.class
         );
 
         intent.setFlags(

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="fg_auth_green">#16A34A</color>
+    <color name="fg_auth_button">#16A34A</color>
+    <color name="fg_auth_button_text">#FFFFFF</color>
+
+    <style name="Widget.FridgeGuard.AuthInput"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+
+        <item name="boxBackgroundColor">@color/fg_background</item>
+        <item name="boxStrokeColor">@color/fg_auth_input_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1dp</item>
+        <item name="boxCornerRadiusTopStart">4dp</item>
+        <item name="boxCornerRadiusTopEnd">4dp</item>
+        <item name="boxCornerRadiusBottomStart">4dp</item>
+        <item name="boxCornerRadiusBottomEnd">4dp</item>
+        <item name="hintTextColor">@color/fg_auth_green</item>
+        <item name="android:textColorHint">@color/fg_text_hint</item>
+        <item name="endIconTint">@color/fg_text_hint</item>
+
+    </style>
+
+    <style name="Widget.FridgeGuard.AuthButton"
+        parent="Widget.Material3.Button">
+
+        <item name="backgroundTint">@color/fg_auth_button</item>
+        <item name="android:textColor">@color/fg_auth_button_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="android:minHeight">48dp</item>
+
+    </style>
+
+    <style name="Widget.FridgeGuard.AuthLink"
+        parent="Widget.Material3.Button.TextButton">
+
+        <item name="android:textColor">@color/fg_auth_green</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+
+    </style>
+
+</resources>

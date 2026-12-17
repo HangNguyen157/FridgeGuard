@@ -7,6 +7,8 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -42,10 +44,37 @@ public class LoginActivity extends AppCompatActivity {
     private UserDAO userDAO;
     private SessionManager sessionManager;
 
+    private boolean loading = false;
+
     private final ExecutorService executor =
             Executors.newSingleThreadExecutor();
 
-    private boolean loading = false;
+    private final ActivityResultLauncher<Intent> registerLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+
+                        if (result.getResultCode() == RESULT_OK
+                                && result.getData() != null
+                                && edtUsername != null) {
+
+                            String username =
+                                    result.getData().getStringExtra(
+                                            "registered_username"
+                                    );
+
+                            edtUsername.setText(username);
+                            edtPassword.setText("");
+
+                            tilUsername.setError(null);
+                            tilPassword.setError(null);
+
+                            tvLoginError.setVisibility(View.GONE);
+
+                            edtPassword.requestFocus();
+                        }
+                    }
+            );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +91,7 @@ public class LoginActivity extends AppCompatActivity {
             );
 
             if (currentUser != null) {
+
                 openMainActivity();
                 return;
             }
@@ -125,6 +155,16 @@ public class LoginActivity extends AppCompatActivity {
 
         btnLogin.setOnClickListener(v -> login());
 
+        btnOpenRegister.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    this,
+                    RegisterActivity.class
+            );
+
+            registerLauncher.launch(intent);
+        });
+
         edtPassword.setOnEditorActionListener(
                 (v, actionId, event) -> {
 
@@ -137,13 +177,6 @@ public class LoginActivity extends AppCompatActivity {
                     return false;
                 }
         );
-
-        btnOpenRegister.setOnClickListener(v -> {
-
-            // Sẽ kết nối RegisterActivity ở bước tiếp theo.
-            showError("Màn hình đăng ký đang được hoàn thiện.");
-
-        });
     }
 
     private String getText(TextInputEditText editText) {
@@ -163,9 +196,11 @@ public class LoginActivity extends AppCompatActivity {
 
         tilUsername.setError(null);
         tilPassword.setError(null);
+
         tvLoginError.setVisibility(View.GONE);
 
         String username = getText(edtUsername).trim();
+
         String password = getText(edtPassword);
 
         boolean valid = true;
@@ -267,6 +302,7 @@ public class LoginActivity extends AppCompatActivity {
     private void showError(String message) {
 
         tvLoginError.setText(message);
+
         tvLoginError.setVisibility(View.VISIBLE);
     }
 
@@ -283,6 +319,7 @@ public class LoginActivity extends AppCompatActivity {
         );
 
         startActivity(intent);
+
         finish();
     }
 

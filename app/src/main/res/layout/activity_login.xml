@@ -5,173 +5,120 @@
     android:id="@+id/loginRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fg_background"
-    android:fillViewport="true"
-    android:clipToPadding="false">
+    android:background="@color/fg_auth_background"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp">
 
-        <Space
+        <TextView
             android:layout_width="match_parent"
-            android:layout_height="24dp" />
+            android:layout_height="wrap_content"
+            android:text="Chào mừng trở lại"
+            android:textColor="@color/fg_text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif" />
 
-        <!-- Logo -->
-
-        <ImageView
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:background="@drawable/bg_auth_logo"
-            android:padding="20dp"
-            android:src="@drawable/ic_fridge"
-            android:contentDescription="Logo FridgeGuard" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Đăng nhập để tiếp tục"
+            android:textColor="@color/fg_text_secondary"
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="FridgeGuard"
-            android:textColor="@color/fg_text_primary"
-            android:textSize="30sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:gravity="center"
-            android:text="Thực phẩm tươi ngon, sống xanh mỗi ngày"
-            android:textColor="@color/fg_text_secondary"
-            android:textSize="14sp" />
-
-        <!-- Welcome -->
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="36dp"
-            android:text="Chào mừng trở lại!"
-            android:textAppearance="@style/TextAppearance.FridgeGuard.Headline" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Đăng nhập để quản lý tủ lạnh của bạn."
-            android:textColor="@color/fg_text_secondary"
-            android:textSize="14sp" />
-
-        <!-- Username -->
+            android:background="@drawable/bg_local_badge"
+            android:text="● Tài khoản cục bộ"
+            android:textColor="@color/fg_auth_link"
+            android:textSize="11sp"
+            android:textStyle="bold" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilUsername"
-            style="@style/Widget.FridgeGuard.TextInput"
+            style="@style/Widget.FridgeGuard.AuthInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:hint="Tên đăng nhập">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtUsername"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="56dp"
-                android:inputType="text"
+                android:layout_height="56dp"
+                android:inputType="textNoSuggestions"
                 android:imeOptions="actionNext"
                 android:singleLine="true"
+                android:textSize="14sp"
                 android:autofillHints="username" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Password -->
-
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilPassword"
-            style="@style/Widget.FridgeGuard.TextInput"
+            style="@style/Widget.FridgeGuard.AuthInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:hint="Mật khẩu"
             app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/edtPassword"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="56dp"
+                android:layout_height="56dp"
                 android:inputType="textPassword"
                 android:imeOptions="actionDone"
                 android:singleLine="true"
+                android:textSize="14sp"
                 android:autofillHints="password" />
 
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Error message -->
 
         <TextView
             android:id="@+id/tvLoginError"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:textColor="@color/fg_error"
             android:textSize="13sp"
             android:accessibilityLiveRegion="polite"
             android:visibility="gone" />
 
-        <!-- Login button -->
-
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
-            style="@style/Widget.FridgeGuard.Button.Primary"
+            style="@style/Widget.FridgeGuard.AuthButton"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="24dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
             android:text="Đăng nhập" />
 
         <ProgressBar
             android:id="@+id/progressLogin"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="center"
             android:layout_marginTop="12dp"
-            android:indeterminateTint="@color/fg_primary"
+            android:indeterminateTint="@color/fg_auth_green"
             android:visibility="gone" />
-
-        <!-- Register -->
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Chưa có tài khoản?"
-            android:textColor="@color/fg_text_secondary"
-            android:textSize="14sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnOpenRegister"
-            style="@style/Widget.FridgeGuard.Button.Outlined"
+            style="@style/Widget.FridgeGuard.AuthLink"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="48dp"
             android:layout_marginTop="8dp"
-            android:text="Đăng ký ngay" />
-
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="24dp"
-            android:layout_weight="1" />
-
-        <!-- Footer -->
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="FridgeGuard 3.1"
-            android:textColor="@color/fg_text_hint"
-            android:textSize="12sp" />
+            android:text="Chưa có tài khoản? Đăng ký" />
 
     </LinearLayout>
 

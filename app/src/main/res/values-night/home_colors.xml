@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="home_expired_bg">#7F1D1D</color>
+    <color name="home_expired_text">#FCA5A5</color>
+
+    <color name="home_soon_bg">#78350F</color>
+    <color name="home_soon_text">#FCD34D</color>
+
+</resources>

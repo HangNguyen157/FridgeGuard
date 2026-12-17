@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_inventory"
+        android:icon="@drawable/ic_nav_fridge"
+        android:title="Tủ lạnh" />
+
+    <item
+        android:id="@+id/nav_recipe"
+        android:icon="@drawable/ic_nav_recipe"
+        android:title="Hôm nay" />
+
+    <item
+        android:id="@+id/nav_shopping"
+        android:icon="@drawable/ic_nav_shopping"
+        android:title="Đi chợ" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="Cá nhân" />
+
+</menu>

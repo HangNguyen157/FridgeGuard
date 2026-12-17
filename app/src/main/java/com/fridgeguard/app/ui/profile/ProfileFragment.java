@@ -15,6 +15,8 @@ import com.fridgeguard.app.database.dao.UserDAO;
 import com.fridgeguard.app.model.User;
 import com.fridgeguard.app.session.SessionManager;
 import com.fridgeguard.app.ui.auth.WelcomeActivity;
+import com.fridgeguard.app.utils.ThemeManager;
+import com.fridgeguard.app.utils.ReminderManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -33,10 +35,14 @@ public class ProfileFragment extends Fragment {
             @NonNull View view,
             @Nullable Bundle savedInstanceState
     ) {
+
         super.onViewCreated(view, savedInstanceState);
 
-        sessionManager = new SessionManager(requireContext());
-        userDAO = new UserDAO(requireContext());
+        sessionManager =
+                new SessionManager(requireContext());
+
+        userDAO =
+                new UserDAO(requireContext());
 
         if (!loadUser(view)) {
             return;
@@ -62,25 +68,112 @@ public class ProfileFragment extends Fragment {
                         showPending("Thống kê"));
 
         view.findViewById(R.id.btnTheme)
-                .setOnClickListener(v ->
-                        showPending("Giao diện"));
+                .setOnClickListener(v -> {
+
+                    Intent intent = new Intent(
+                            requireContext(),
+                            ThemeActivity.class
+                    );
+
+                    startActivity(intent);
+                });
 
         view.findViewById(R.id.btnLogout)
                 .setOnClickListener(v -> confirmLogout());
 
+        setupReminder(view);
+
+        updateThemeLabel();
+    }
+
+    private void setupReminder(View view) {
+
         MaterialSwitch reminder =
                 view.findViewById(R.id.switchReminder);
 
-        reminder.setEnabled(false);
+        reminder.setEnabled(true);
+
+        reminder.setChecked(
+                ReminderManager.isEnabled(
+                        requireContext()
+                )
+        );
+
+        reminder.setOnCheckedChangeListener(
+                (buttonView, isChecked) -> {
+
+                    ReminderManager.setEnabled(
+                            requireContext(),
+                            isChecked
+                    );
+
+                    String message = isChecked
+                            ? "Đã bật cài đặt nhắc nhở"
+                            : "Đã tắt cài đặt nhắc nhở";
+
+                    Toast.makeText(
+                            requireContext(),
+                            message,
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
+        );
+    }
+
+    @Override
+    public void onResume() {
+
+        super.onResume();
+
+        updateThemeLabel();
+    }
+
+    private void updateThemeLabel() {
+
+        View view = getView();
+
+        if (view == null) {
+            return;
+        }
+
+        TextView btnTheme =
+                view.findViewById(R.id.btnTheme);
+
+        String currentTheme =
+                ThemeManager.getTheme(requireContext());
+
+        String themeLabel;
+
+        switch (currentTheme) {
+
+            case ThemeManager.LIGHT:
+                themeLabel = "Sáng";
+                break;
+
+            case ThemeManager.DARK:
+                themeLabel = "Tối";
+                break;
+
+            default:
+                themeLabel = "Theo hệ thống";
+                break;
+        }
+
+        btnTheme.setText(
+                "Giao diện\n" + themeLabel
+        );
     }
 
     private boolean loadUser(View view) {
 
-        long userId = sessionManager.getCurrentUserId();
+        long userId =
+                sessionManager.getCurrentUserId();
 
-        User user = userDAO.getUserById(userId);
+        User user =
+                userDAO.getUserById(userId);
 
         if (user == null) {
+
             logout();
             return false;
         }
@@ -93,7 +186,9 @@ public class ProfileFragment extends Fragment {
 
         tvName.setText(user.getFullName());
 
-        tvUsername.setText("@" + user.getUsername());
+        tvUsername.setText(
+                "@" + user.getUsername()
+        );
 
         return true;
     }

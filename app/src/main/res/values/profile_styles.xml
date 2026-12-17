@@ -6,7 +6,7 @@
 
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">64dp</item>
+        <item name="android:minHeight">70dp</item>
         <item name="android:layout_marginTop">10dp</item>
         <item name="android:background">@drawable/bg_home_card</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
@@ -16,6 +16,56 @@
         <item name="android:textSize">14sp</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
+
+    </style>
+
+    <style name="Widget.FridgeGuard.ProfileRow"
+        parent="">
+
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:background">@drawable/bg_home_card</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+
+    </style>
+
+    <style name="Widget.FridgeGuard.ProfileIcon"
+        parent="">
+
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:background">@drawable/bg_profile_icon</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:scaleType">centerInside</item>
+
+    </style>
+
+    <style name="Widget.FridgeGuard.ProfileTitle"
+        parent="Widget.AppCompat.TextView">
+
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/fg_text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+
+    </style>
+
+    <style name="Widget.FridgeGuard.ProfileSubtitle"
+        parent="Widget.AppCompat.TextView">
+
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:textColor">@color/fg_text_secondary</item>
+        <item name="android:textSize">12sp</item>
 
     </style>
 

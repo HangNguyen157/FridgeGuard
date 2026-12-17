@@ -4,21 +4,21 @@
     <item
         android:id="@+id/nav_inventory"
         android:icon="@drawable/ic_nav_fridge"
-        android:title="Tủ lạnh" />
+        android:title="Tủ lạnh"/>
 
     <item
         android:id="@+id/nav_recipe"
         android:icon="@drawable/ic_nav_recipe"
-        android:title="Hôm nay" />
+        android:title="Món ăn"/>
 
     <item
         android:id="@+id/nav_shopping"
         android:icon="@drawable/ic_nav_shopping"
-        android:title="Đi chợ" />
+        android:title="Đi chợ"/>
 
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_profile"
-        android:title="Cá nhân" />
+        android:title="Cá nhân"/>
 
 </menu>

@@ -11,6 +11,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:scrollbars="none"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/btnSaveTheme"
         app:layout_constraintStart_toStartOf="parent"
@@ -29,15 +30,15 @@
                 android:gravity="center_vertical"
                 android:text="‹  Cá nhân"
                 android:textColor="@color/fg_auth_link"
-                android:textSize="15sp"
+                android:textSize="14sp"
+                android:textStyle="bold"
                 android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"/>
+                android:focusable="true"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:text="Giao diện"
                 android:textColor="@color/fg_text_primary"
                 android:textSize="26sp"
@@ -46,10 +47,10 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Chọn chế độ hiển thị phù hợp với bạn"
+                android:layout_marginTop="6dp"
+                android:text="Chọn chế độ trên thiết bị này"
                 android:textColor="@color/fg_text_secondary"
-                android:textSize="14sp"/>
+                android:textSize="13sp"/>
 
             <RadioGroup
                 android:id="@+id/themeRadioGroup"
@@ -60,41 +61,20 @@
 
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:id="@+id/radioLight"
-                    android:layout_width="match_parent"
-                    android:layout_height="76dp"
-                    android:background="@drawable/bg_home_card"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Sáng\nGiao diện sáng"
-                    android:textColor="@color/fg_text_primary"
-                    android:textSize="15sp"
-                    app:buttonTint="@color/fg_auth_link"/>
+                    style="@style/Widget.FridgeGuard.ThemeOption"
+                    android:text="Sáng\nNền sáng dễ đọc"/>
 
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:id="@+id/radioDark"
-                    android:layout_width="match_parent"
-                    android:layout_height="76dp"
+                    style="@style/Widget.FridgeGuard.ThemeOption"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_home_card"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Tối\nGiao diện tối"
-                    android:textColor="@color/fg_text_primary"
-                    android:textSize="15sp"
-                    app:buttonTint="@color/fg_auth_link"/>
+                    android:text="Tối\nNền tối dịu mắt"/>
 
                 <com.google.android.material.radiobutton.MaterialRadioButton
                     android:id="@+id/radioSystem"
-                    android:layout_width="match_parent"
-                    android:layout_height="76dp"
+                    style="@style/Widget.FridgeGuard.ThemeOption"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_home_card"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
-                    android:text="Theo hệ thống\nTự động theo thiết bị"
-                    android:textColor="@color/fg_text_primary"
-                    android:textSize="15sp"
-                    app:buttonTint="@color/fg_auth_link"/>
+                    android:text="Hệ thống\nTự theo cài đặt điện thoại"/>
 
             </RadioGroup>
 
@@ -110,7 +90,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="24dp"
-        android:text="Lưu thay đổi"
+        android:text="Lưu lựa chọn"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>

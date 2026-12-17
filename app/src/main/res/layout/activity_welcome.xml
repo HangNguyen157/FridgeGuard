@@ -11,51 +11,53 @@
         android:id="@+id/welcomeContent"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
+        android:gravity="center"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toTopOf="@id/btnGetStarted"
+        app:layout_constraintVertical_bias="0.38"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintVertical_bias="0.32">
+        app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
-            android:layout_width="112dp"
-            android:layout_height="112dp"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:background="@drawable/bg_auth_logo"
-            android:padding="32dp"
-            android:src="@drawable/ic_fridge"
-            android:contentDescription="FridgeGuard" />
+            android:padding="38dp"
+            android:src="@drawable/ic_nav_fridge"
+            android:contentDescription="FridgeGuard"
+            app:tint="@color/fg_auth_link"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="32dp"
             android:text="FridgeGuard"
-            android:textColor="@color/fg_text_primary"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            android:textSize="34sp"
+            android:textStyle="bold"
+            android:textColor="@color/fg_text_primary"/>
 
         <TextView
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:gravity="center"
-            android:text="Tủ lạnh gia đình thông minh"
-            android:textColor="@color/fg_text_secondary"
-            android:textSize="14sp" />
+            android:text="Ăn ngon · sống xanh · ít lãng phí"
+            android:textSize="14sp"
+            android:textColor="@color/fg_text_secondary"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:background="@drawable/bg_local_badge"
-            android:text="● Hoạt động ngoại tuyến"
-            android:textColor="@color/fg_auth_link"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp"
+            android:text="● HOẠT ĐỘNG NGOẠI TUYẾN"
             android:textSize="11sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="@color/fg_auth_link"/>
 
     </LinearLayout>
 
@@ -66,10 +68,11 @@
         android:layout_height="50dp"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="72dp"
+        android:layout_marginBottom="88dp"
+        android:gravity="start|center_vertical"
         android:text="Bắt đầu"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

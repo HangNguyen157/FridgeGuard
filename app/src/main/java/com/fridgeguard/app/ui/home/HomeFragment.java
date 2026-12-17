@@ -1,15 +1,20 @@
 package com.fridgeguard.app.ui.home;
 
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.view.LayoutInflater;
+import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.fridgeguard.app.R;
@@ -18,12 +23,31 @@ import com.fridgeguard.app.model.Product;
 import com.fridgeguard.app.session.SessionManager;
 import com.fridgeguard.app.utils.DateUtils;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.text.DecimalFormat;
 
 public class HomeFragment extends Fragment {
 
     private ProductDAO productDAO;
     private SessionManager sessionManager;
+
+    private TextView tvTotalProducts;
+    private TextView tvExpirySummary;
+
+    private TextView tvCool;
+    private TextView tvFreezer;
+    private TextView tvMedicine;
+    private TextView tvDry;
+
+    private LinearLayout productList;
+
+    private String selectedCategory = null;
+    private boolean warningOnly = false;
+
+    private final DecimalFormat quantityFormat =
+            new DecimalFormat("0.##");
 
     public HomeFragment() {
         super(R.layout.fragment_home);
@@ -39,57 +63,68 @@ public class HomeFragment extends Fragment {
         productDAO = new ProductDAO(requireContext());
         sessionManager = new SessionManager(requireContext());
 
-        view.findViewById(R.id.btnAddProduct)
-                .setOnClickListener(v -> Toast.makeText(
-                        requireContext(),
-                        "Chức năng thêm thực phẩm chưa được tích hợp",
-                        Toast.LENGTH_SHORT
-                ).show());
+        tvTotalProducts = view.findViewById(R.id.tvTotalProducts);
+        tvExpirySummary = view.findViewById(R.id.tvExpirySummary);
 
-        bindCategory(view, R.id.tvCool, Product.COOL);
-        bindCategory(view, R.id.tvFreezer, Product.FREEZER);
-        bindCategory(view, R.id.tvMedicine, Product.MEDICINE);
-        bindCategory(view, R.id.tvDry, Product.DRY);
+        tvCool = view.findViewById(R.id.tvCool);
+        tvFreezer = view.findViewById(R.id.tvFreezer);
+        tvMedicine = view.findViewById(R.id.tvMedicine);
+        tvDry = view.findViewById(R.id.tvDry);
+
+        productList = view.findViewById(R.id.productList);
+
+        tvCool.setOnClickListener(v ->
+                filterCategory(Product.COOL));
+
+        tvFreezer.setOnClickListener(v ->
+                filterCategory(Product.FREEZER));
+
+        tvMedicine.setOnClickListener(v ->
+                filterCategory(Product.MEDICINE));
+
+        tvDry.setOnClickListener(v ->
+                filterCategory(Product.DRY));
+
+        view.findViewById(R.id.btnAddProduct)
+                .setOnClickListener(v ->
+                        Toast.makeText(
+                                requireContext(),
+                                "Chức năng thêm thực phẩm sẽ được tích hợp",
+                                Toast.LENGTH_SHORT
+                        ).show());
+
+        loadDashboard();
     }
 
     @Override
     public void onResume() {
         super.onResume();
 
-        if (getView() != null) {
-            loadDashboard(getView());
+        if (productDAO != null && getView() != null) {
+            loadDashboard();
         }
     }
 
-    private void loadDashboard(View view) {
+    private void loadDashboard() {
 
         long userId = sessionManager.getCurrentUserId();
 
-        if (userId <= 0) {
+        if (userId == SessionManager.NO_USER) {
             return;
         }
 
         List<Product> products =
                 productDAO.getActiveProducts(userId);
 
-        int expired = 0;
-        int soon = 0;
         int cool = 0;
         int freezer = 0;
         int medicine = 0;
         int dry = 0;
 
+        int expired = 0;
+        int expiringSoon = 0;
+
         for (Product product : products) {
-
-            long days = DateUtils.daysLeft(
-                    product.getExpireDate()
-            );
-
-            if (days < 0) {
-                expired++;
-            } else if (days <= 3) {
-                soon++;
-            }
 
             switch (product.getCategory()) {
 
@@ -109,176 +144,620 @@ public class HomeFragment extends Fragment {
                     dry++;
                     break;
             }
+
+            long daysLeft =
+                    DateUtils.daysLeft(product.getExpireDate());
+
+            if (daysLeft < 0) {
+                expired++;
+            } else if (daysLeft <= 3) {
+                expiringSoon++;
+            }
         }
 
-        TextView tvTotal =
-                view.findViewById(R.id.tvTotalProducts);
-
-        TextView tvExpiry =
-                view.findViewById(R.id.tvExpirySummary);
-
-        tvTotal.setText(
-                products.size() + " thực phẩm"
+        updateSummary(
+                products.size(),
+                expiringSoon,
+                expired
         );
 
-        tvExpiry.setText(
-                soon + " sắp hết hạn · "
-                        + expired + " hết hạn"
+        updateCategory(
+                tvCool,
+                "Ngăn mát",
+                cool,
+                "COOL",
+                "#E0F2FE",
+                "#0369A1"
         );
 
-        setCategoryText(
-                view, R.id.tvCool, "Ngăn mát", cool
+        updateCategory(
+                tvFreezer,
+                "Ngăn đông",
+                freezer,
+                "FREEZER",
+                "#CFFAFE",
+                "#155E75"
         );
 
-        setCategoryText(
-                view, R.id.tvFreezer, "Ngăn đông", freezer
+        updateCategory(
+                tvMedicine,
+                "Tủ thuốc",
+                medicine,
+                "MEDICINE",
+                "#FCE7F3",
+                "#9D174D"
         );
 
-        setCategoryText(
-                view, R.id.tvMedicine, "Tủ thuốc", medicine
+        updateCategory(
+                tvDry,
+                "Đồ khô",
+                dry,
+                "DRY",
+                "#FEF3C7",
+                "#92400E"
         );
 
-        setCategoryText(
-                view, R.id.tvDry, "Đồ khô", dry
-        );
-
-        renderProducts(view, products);
+        renderProducts(products);
     }
 
-    private void setCategoryText(
-            View view,
-            int id,
-            String name,
-            int count
+    private void updateSummary(
+            int total,
+            int soon,
+            int expired
     ) {
 
-        TextView textView = view.findViewById(id);
+        LinearLayout parent =
+                (LinearLayout) tvTotalProducts.getParent();
 
-        textView.setText(
-                name + "\n" + count + " thực phẩm"
-        );
-    }
+        tvTotalProducts.setVisibility(View.GONE);
+        tvExpirySummary.setVisibility(View.GONE);
 
-    private void bindCategory(
-            View view,
-            int id,
-            String category
-    ) {
+        View previous = parent.findViewWithTag("summary_badges");
 
-        view.findViewById(id).setOnClickListener(v -> {
+        if (previous != null) {
+            parent.removeView(previous);
+        }
 
-            long userId =
-                    sessionManager.getCurrentUserId();
+        View oldLink = parent.findViewWithTag("warning_link");
 
-            if (userId > 0) {
+        if (oldLink != null) {
+            parent.removeView(oldLink);
+        }
 
-                renderProducts(
-                        view,
-                        productDAO.getByCategory(
-                                userId,
-                                category
-                        )
+        LinearLayout badges =
+                new LinearLayout(requireContext());
+
+        badges.setTag("summary_badges");
+        badges.setOrientation(LinearLayout.HORIZONTAL);
+
+        LinearLayout.LayoutParams badgeParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
                 );
-            }
+
+        badgeParams.topMargin = dp(12);
+
+        badges.setLayoutParams(badgeParams);
+
+        addSummaryBadge(
+                badges,
+                "● " + total + " món",
+                "#D1FAE5",
+                "#065F46"
+        );
+
+        addSummaryBadge(
+                badges,
+                "● " + soon + " sắp hết hạn",
+                "#FEF3C7",
+                "#92400E"
+        );
+
+        addSummaryBadge(
+                badges,
+                "● " + expired + " quá hạn",
+                "#FEE2E2",
+                "#991B1B"
+        );
+
+        parent.addView(badges);
+
+        TextView warningLink =
+                new TextView(requireContext());
+
+        warningLink.setTag("warning_link");
+
+        warningLink.setText(
+                warningOnly
+                        ? "‹ Quay lại ưu tiên sử dụng"
+                        : "Xem cảnh báo ›"
+        );
+
+        warningLink.setTextColor(Color.WHITE);
+        warningLink.setTextSize(12);
+        warningLink.setTypeface(
+                Typeface.DEFAULT,
+                Typeface.BOLD
+        );
+
+        warningLink.setPadding(0, dp(10), 0, 0);
+
+        warningLink.setOnClickListener(v -> {
+
+            warningOnly = !warningOnly;
+            selectedCategory = null;
+
+            loadDashboard();
         });
+
+        parent.addView(warningLink);
     }
 
-    private void renderProducts(
-            View view,
-            List<Product> products
+    private void addSummaryBadge(
+            LinearLayout parent,
+            String text,
+            String background,
+            String foreground
     ) {
 
-        LinearLayout container =
-                view.findViewById(R.id.productList);
+        TextView badge =
+                createBadge(text, background, foreground);
 
-        container.removeAllViews();
+        badge.setTextSize(10);
+
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        1
+                );
+
+        params.setMarginEnd(dp(5));
+
+        badge.setLayoutParams(params);
+        badge.setGravity(Gravity.CENTER);
+
+        parent.addView(badge);
+    }
+
+    private void updateCategory(
+            TextView view,
+            String title,
+            int count,
+            String category,
+            String badgeBackground,
+            String badgeForeground
+    ) {
+
+        android.text.SpannableString text =
+                new android.text.SpannableString(
+                        title + "\n" + count + " món   " + category
+                );
+
+        int secondLine = title.length() + 1;
+        int categoryStart = text.length() - category.length();
+
+        text.setSpan(
+                new android.text.style.StyleSpan(
+                        Typeface.BOLD
+                ),
+                0,
+                title.length(),
+                0
+        );
+
+        text.setSpan(
+                new android.text.style.AbsoluteSizeSpan(
+                        12,
+                        true
+                ),
+                secondLine,
+                text.length(),
+                0
+        );
+
+        text.setSpan(
+                new android.text.style.ForegroundColorSpan(
+                        ContextCompat.getColor(
+                                requireContext(),
+                                R.color.fg_text_secondary
+                        )
+                ),
+                secondLine,
+                categoryStart,
+                0
+        );
+
+        text.setSpan(
+                new android.text.style.BackgroundColorSpan(
+                        Color.parseColor(badgeBackground)
+                ),
+                categoryStart,
+                text.length(),
+                0
+        );
+
+        text.setSpan(
+                new android.text.style.ForegroundColorSpan(
+                        Color.parseColor(badgeForeground)
+                ),
+                categoryStart,
+                text.length(),
+                0
+        );
+
+        view.setTypeface(Typeface.DEFAULT);
+        view.setText(text);
+        view.setLineSpacing(dp(5), 1f);
+
+        view.setSelected(
+                category.equals(selectedCategory)
+        );
+
+        if (category.equals(selectedCategory)) {
+
+            GradientDrawable selected =
+                    new GradientDrawable();
+
+            selected.setColor(
+                    ContextCompat.getColor(
+                            requireContext(),
+                            R.color.fg_auth_surface
+                    )
+            );
+
+            selected.setCornerRadius(dp(16));
+
+            selected.setStroke(
+                    dp(2),
+                    ContextCompat.getColor(
+                            requireContext(),
+                            R.color.fg_auth_link
+                    )
+            );
+
+            view.setBackground(selected);
+
+        } else {
+
+            view.setBackgroundResource(
+                    R.drawable.bg_home_card
+            );
+        }
+    }
+
+    private void filterCategory(String category) {
+
+        warningOnly = false;
+
+        if (category.equals(selectedCategory)) {
+            selectedCategory = null;
+        } else {
+            selectedCategory = category;
+        }
+
+        loadDashboard();
+    }
+
+    private void renderProducts(List<Product> products) {
+
+        productList.removeAllViews();
 
         if (products.isEmpty()) {
 
-            TextView empty = new TextView(requireContext());
+            showEmptyState(
+                    "Bắt đầu thêm thực phẩm",
+                    "Tủ lạnh của bạn chưa có thực phẩm."
+            );
 
-            empty.setText("Chưa có thực phẩm");
-            empty.setTextSize(14);
-            empty.setTextColor(requireContext().getColor(
-                    R.color.fg_text_secondary
-            ));
-
-            container.addView(empty);
             return;
         }
 
+        List<Product> visibleProducts =
+                new ArrayList<>();
+
         for (Product product : products) {
 
-            View item = LayoutInflater
-                    .from(requireContext())
-                    .inflate(
-                            R.layout.item_home_product,
-                            container,
-                            false
+            long days =
+                    DateUtils.daysLeft(
+                            product.getExpireDate()
                     );
 
-            TextView name =
-                    item.findViewById(R.id.tvProductName);
+            if (warningOnly) {
 
-            TextView quantity =
-                    item.findViewById(R.id.tvProductQuantity);
+                if (days <= 3) {
+                    visibleProducts.add(product);
+                }
 
-            TextView status =
-                    item.findViewById(R.id.tvProductStatus);
+            } else if (selectedCategory != null) {
 
-            name.setText(product.getName());
+                if (selectedCategory.equals(
+                        product.getCategory())) {
 
-            quantity.setText(
-                    product.getQuantity()
-                            + " "
-                            + product.getUnit()
-            );
-
-            long days = DateUtils.daysLeft(
-                    product.getExpireDate()
-            );
-
-            if (days < 0) {
-
-                status.setText("Hết hạn");
-                status.setTextColor(
-                        requireContext().getColor(
-                                R.color.home_expired_text
-                        )
-                );
-
-                status.setBackgroundResource(
-                        R.drawable.bg_home_expired
-                );
-
-            } else if (days <= 3) {
-
-                status.setText("Sắp hết hạn");
-                status.setTextColor(
-                        requireContext().getColor(
-                                R.color.home_soon_text
-                        )
-                );
-
-                status.setBackgroundResource(
-                        R.drawable.bg_home_soon
-                );
+                    visibleProducts.add(product);
+                }
 
             } else {
 
-                status.setText("Còn hạn");
-                status.setTextColor(
-                        requireContext().getColor(
-                                R.color.fg_auth_link
-                        )
-                );
+                if (days >= 0
+                        && !Product.MEDICINE.equals(
+                        product.getCategory())) {
 
-                status.setBackgroundResource(
-                        R.drawable.bg_local_badge
-                );
+                    visibleProducts.add(product);
+                }
             }
-
-            container.addView(item);
         }
+
+        visibleProducts.sort(
+                Comparator.comparing(Product::getExpireDate)
+                        .thenComparingLong(Product::getId)
+        );
+
+        if (visibleProducts.isEmpty()) {
+
+            showEmptyState(
+                    warningOnly
+                            ? "Không có cảnh báo"
+                            : "Chưa có thực phẩm phù hợp",
+                    warningOnly
+                            ? "Chưa có thực phẩm cần cảnh báo hạn sử dụng."
+                            : "Hãy thêm thực phẩm vào tủ lạnh."
+            );
+
+            return;
+        }
+
+        int limit = visibleProducts.size();
+
+        if (selectedCategory == null && !warningOnly) {
+            limit = Math.min(limit, 2);
+        }
+
+        for (int i = 0; i < limit; i++) {
+            addProductCard(visibleProducts.get(i));
+        }
+    }
+
+    private void addProductCard(Product product) {
+
+        View item = getLayoutInflater().inflate(
+                R.layout.item_home_product,
+                productList,
+                false
+        );
+
+        TextView name =
+                item.findViewById(R.id.tvProductName);
+
+        TextView quantity =
+                item.findViewById(R.id.tvProductQuantity);
+
+        TextView status =
+                item.findViewById(R.id.tvProductStatus);
+
+        name.setText(product.getName());
+
+        quantity.setText(
+                quantityFormat.format(product.getQuantity())
+                        + " "
+                        + product.getUnit()
+        );
+
+        long days =
+                DateUtils.daysLeft(
+                        product.getExpireDate()
+                );
+
+        boolean dark = isDarkMode();
+
+        if (days < 0) {
+
+            applyBadge(
+                    status,
+                    "● Quá hạn",
+                    dark ? "#7F1D1D" : "#FEE2E2",
+                    dark ? "#FCA5A5" : "#991B1B"
+            );
+
+        } else if (days <= 3) {
+
+            applyBadge(
+                    status,
+                    days == 0
+                            ? "● Hết hạn hôm nay"
+                            : "● Còn " + days + " ngày",
+                    dark ? "#78350F" : "#FEF3C7",
+                    dark ? "#FCD34D" : "#92400E"
+            );
+
+        } else {
+
+            applyBadge(
+                    status,
+                    "● Còn " + days + " ngày",
+                    dark ? "#064E3B" : "#D1FAE5",
+                    dark ? "#6EE7B7" : "#065F46"
+            );
+        }
+
+        productList.addView(item);
+    }
+
+    private void showEmptyState(
+            String title,
+            String description
+    ) {
+
+        LinearLayout empty =
+                new LinearLayout(requireContext());
+
+        empty.setOrientation(LinearLayout.VERTICAL);
+        empty.setGravity(Gravity.CENTER);
+        empty.setPadding(
+                dp(12),
+                dp(24),
+                dp(12),
+                dp(24)
+        );
+
+        ImageView icon =
+                new ImageView(requireContext());
+
+        icon.setImageResource(R.drawable.ic_nav_fridge);
+
+        icon.setColorFilter(
+                ContextCompat.getColor(
+                        requireContext(),
+                        R.color.fg_auth_link
+                )
+        );
+
+        icon.setBackground(
+                roundedBackground(
+                        isDarkMode()
+                                ? "#064E3B"
+                                : "#D1FAE5",
+                        40
+                )
+        );
+
+        icon.setPadding(
+                dp(24),
+                dp(24),
+                dp(24),
+                dp(24)
+        );
+
+        empty.addView(
+                icon,
+                new LinearLayout.LayoutParams(
+                        dp(80),
+                        dp(80)
+                )
+        );
+
+        TextView heading =
+                new TextView(requireContext());
+
+        heading.setText(title);
+        heading.setTextSize(18);
+        heading.setGravity(Gravity.CENTER);
+
+        heading.setTypeface(
+                Typeface.DEFAULT,
+                Typeface.BOLD
+        );
+
+        heading.setTextColor(
+                ContextCompat.getColor(
+                        requireContext(),
+                        R.color.fg_text_primary
+                )
+        );
+
+        heading.setPadding(0, dp(16), 0, dp(8));
+
+        empty.addView(heading);
+
+        TextView subtitle =
+                new TextView(requireContext());
+
+        subtitle.setText(description);
+        subtitle.setTextSize(13);
+        subtitle.setGravity(Gravity.CENTER);
+
+        subtitle.setTextColor(
+                ContextCompat.getColor(
+                        requireContext(),
+                        R.color.fg_text_secondary
+                )
+        );
+
+        empty.addView(subtitle);
+
+        productList.addView(empty);
+    }
+
+    private TextView createBadge(
+            String text,
+            String background,
+            String foreground
+    ) {
+
+        TextView badge =
+                new TextView(requireContext());
+
+        badge.setTextSize(10);
+
+        badge.setTypeface(
+                Typeface.DEFAULT,
+                Typeface.BOLD
+        );
+
+        applyBadge(
+                badge,
+                text,
+                background,
+                foreground
+        );
+
+        return badge;
+    }
+
+    private void applyBadge(
+            TextView view,
+            String text,
+            String background,
+            String foreground
+    ) {
+
+        view.setText(text);
+
+        view.setTextColor(
+                Color.parseColor(foreground)
+        );
+
+        view.setBackground(
+                roundedBackground(background, 20)
+        );
+
+        view.setPadding(
+                dp(8),
+                dp(4),
+                dp(8),
+                dp(4)
+        );
+    }
+
+    private GradientDrawable roundedBackground(
+            String color,
+            int radius
+    ) {
+
+        GradientDrawable drawable =
+                new GradientDrawable();
+
+        drawable.setColor(Color.parseColor(color));
+        drawable.setCornerRadius(dp(radius));
+
+        return drawable;
+    }
+
+    private boolean isDarkMode() {
+
+        int mode =
+                getResources().getConfiguration().uiMode
+                        & Configuration.UI_MODE_NIGHT_MASK;
+
+        return mode == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    private int dp(float value) {
+
+        return Math.round(
+                value * getResources()
+                        .getDisplayMetrics().density
+        );
     }
 }

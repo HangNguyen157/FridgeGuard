@@ -1,13 +1,17 @@
 package com.fridgeguard.app.ui.profile;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.fridgeguard.app.R;
@@ -83,6 +87,17 @@ public class ProfileFragment extends Fragment {
 
         setupReminder(view);
 
+        view.findViewById(R.id.btnReminderSettings)
+                .setOnClickListener(v -> {
+
+                    Intent intent = new Intent(
+                            requireContext(),
+                            ReminderActivity.class
+                    );
+
+                    startActivity(intent);
+                });
+
         updateThemeLabel();
     }
 
@@ -125,7 +140,28 @@ public class ProfileFragment extends Fragment {
 
         super.onResume();
 
+        refreshReminderSwitch();
+
         updateThemeLabel();
+    }
+
+    private void refreshReminderSwitch() {
+
+        View view = getView();
+
+        if (view == null) {
+            return;
+        }
+
+        MaterialSwitch reminder =
+                view.findViewById(R.id.switchReminder);
+
+        if (reminder != null) {
+
+            reminder.setOnCheckedChangeListener(null);
+
+            setupReminder(view);
+        }
     }
 
     private void updateThemeLabel() {
@@ -136,8 +172,12 @@ public class ProfileFragment extends Fragment {
             return;
         }
 
-        TextView btnTheme =
-                view.findViewById(R.id.btnTheme);
+        TextView tvThemeLabel =
+                view.findViewById(R.id.tvThemeLabel);
+
+        if (tvThemeLabel == null) {
+            return;
+        }
 
         String currentTheme =
                 ThemeManager.getTheme(requireContext());
@@ -159,9 +199,7 @@ public class ProfileFragment extends Fragment {
                 break;
         }
 
-        btnTheme.setText(
-                "Giao diện\n" + themeLabel
-        );
+        tvThemeLabel.setText(themeLabel);
     }
 
     private boolean loadUser(View view) {
@@ -195,17 +233,56 @@ public class ProfileFragment extends Fragment {
 
     private void confirmLogout() {
 
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Đăng xuất?")
-                .setMessage(
-                        "Bạn có chắc chắn muốn đăng xuất?"
+        View dialogView = getLayoutInflater().inflate(
+                R.layout.dialog_logout,
+                null,
+                false
+        );
+
+        AlertDialog dialog =
+                new MaterialAlertDialogBuilder(
+                        requireContext()
                 )
-                .setNegativeButton("Hủy", null)
-                .setPositiveButton(
-                        "Đăng xuất",
-                        (dialog, which) -> logout()
-                )
-                .show();
+                        .setView(dialogView)
+                        .create();
+
+        dialogView.findViewById(R.id.btnCancelLogout)
+                .setOnClickListener(v -> dialog.dismiss());
+
+        dialogView.findViewById(R.id.btnConfirmLogout)
+                .setOnClickListener(v -> {
+
+                    dialog.dismiss();
+                    logout();
+                });
+
+        dialog.show();
+
+        Window window = dialog.getWindow();
+
+        if (window != null) {
+
+            window.setBackgroundDrawable(
+                    new ColorDrawable(Color.TRANSPARENT)
+            );
+
+            int screenWidth =
+                    getResources()
+                            .getDisplayMetrics()
+                            .widthPixels;
+
+            int margin = dp(24);
+
+            int dialogWidth = Math.min(
+                    screenWidth - margin * 2,
+                    dp(360)
+            );
+
+            window.setLayout(
+                    dialogWidth,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+        }
     }
 
     private void logout() {
@@ -234,5 +311,13 @@ public class ProfileFragment extends Fragment {
                 feature + " chưa được tích hợp",
                 Toast.LENGTH_SHORT
         ).show();
+    }
+
+    private int dp(float value) {
+
+        return Math.round(
+                value * getResources()
+                        .getDisplayMetrics().density
+        );
     }
 }

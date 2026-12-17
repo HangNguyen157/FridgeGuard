@@ -8,17 +8,22 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.fridgeguard.app.database.FridgeDBHelper;
 import com.fridgeguard.app.model.User;
+import com.fridgeguard.app.service.SampleDataSeeder;
 import com.fridgeguard.app.utils.PasswordUtils;
 
 public class UserDAO {
 
     private final FridgeDBHelper dbHelper;
+    private final SampleDataSeeder sampleDataSeeder;
 
     public UserDAO(Context context) {
+
         dbHelper = FridgeDBHelper.getInstance(context);
+
+        sampleDataSeeder = new SampleDataSeeder(context);
     }
 
-    // Kiem tra ten dang nhap da ton tai
+    // Kiem tra ten dang nhap
     public boolean isUsernameExists(String username) {
 
         if (username == null) {
@@ -38,7 +43,7 @@ public class UserDAO {
         }
     }
 
-    // Dang ky tai khoan
+    // Dang ky va khoi tao du lieu mau
     public long register(String fullName,
                          String username,
                          String password) {
@@ -58,20 +63,39 @@ public class UserDAO {
         String hashedPassword =
                 PasswordUtils.hashPassword(password);
 
-        ContentValues values = new ContentValues();
-
-        values.put("full_name", fullName.trim());
-        values.put("username", username);
-        values.put("password", hashedPassword);
-
         SQLiteDatabase db = dbHelper.getWritableDatabase();
 
-        return db.insertWithOnConflict(
-                FridgeDBHelper.TABLE_USERS,
-                null,
-                values,
-                SQLiteDatabase.CONFLICT_IGNORE
-        );
+        db.beginTransaction();
+
+        try {
+
+            ContentValues values = new ContentValues();
+
+            values.put("full_name", fullName.trim());
+            values.put("username", username);
+            values.put("password", hashedPassword);
+
+            long userId = db.insertWithOnConflict(
+                    FridgeDBHelper.TABLE_USERS,
+                    null,
+                    values,
+                    SQLiteDatabase.CONFLICT_IGNORE
+            );
+
+            if (userId == -1) {
+                return -1;
+            }
+
+            // Tao du lieu mau cho tai khoan moi
+            sampleDataSeeder.seed(db, userId);
+
+            db.setTransactionSuccessful();
+
+            return userId;
+
+        } finally {
+            db.endTransaction();
+        }
     }
 
     // Dang nhap
@@ -107,7 +131,7 @@ public class UserDAO {
         return null;
     }
 
-    // Lay thong tin nguoi dung theo ID
+    // Lay thong tin tai khoan
     public User getUserById(long userId) {
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
@@ -128,8 +152,8 @@ public class UserDAO {
     }
 
     // Cap nhat ho ten
-    public boolean updateFullName(long userId,
-                                  String fullName) {
+    public boolean updateFullName(
+            long userId, String fullName) {
 
         if (userId <= 0 || fullName == null
                 || fullName.trim().isEmpty()) {
@@ -139,22 +163,22 @@ public class UserDAO {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
 
         ContentValues values = new ContentValues();
+
         values.put("full_name", fullName.trim());
 
-        int rows = db.update(
+        return db.update(
                 FridgeDBHelper.TABLE_USERS,
                 values,
                 "id = ?",
                 new String[]{String.valueOf(userId)}
-        );
-
-        return rows > 0;
+        ) > 0;
     }
 
     // Doi mat khau
-    public boolean changePassword(long userId,
-                                  String oldPassword,
-                                  String newPassword) {
+    public boolean changePassword(
+            long userId,
+            String oldPassword,
+            String newPassword) {
 
         if (userId <= 0 || oldPassword == null
                 || newPassword == null
@@ -194,7 +218,7 @@ public class UserDAO {
                 PasswordUtils.hashPassword(newPassword)
         );
 
-        int rows = db.update(
+        return db.update(
                 FridgeDBHelper.TABLE_USERS,
                 values,
                 "id = ? AND password = ?",
@@ -202,12 +226,9 @@ public class UserDAO {
                         String.valueOf(userId),
                         storedPassword
                 }
-        );
-
-        return rows > 0;
+        ) > 0;
     }
 
-    // Chuyen du lieu SQLite thanh doi tuong User
     private User cursorToUser(Cursor cursor) {
 
         long id = cursor.getLong(

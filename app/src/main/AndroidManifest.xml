@@ -56,6 +56,14 @@
             android:name=".ui.profile.ReminderActivity"
             android:exported="false"/>
 
+        <activity
+            android:name=".ui.profile.HistoryActivity"
+            android:exported="false"/>
+
+        <activity
+            android:name=".ui.profile.StatisticsActivity"
+            android:exported="false"/>
+
     </application>
 
 </manifest>

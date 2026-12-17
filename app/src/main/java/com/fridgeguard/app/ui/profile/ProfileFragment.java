@@ -64,12 +64,26 @@ public class ProfileFragment extends Fragment {
                 });
 
         view.findViewById(R.id.btnHistory)
-                .setOnClickListener(v ->
-                        showPending("Lịch sử"));
+                .setOnClickListener(v -> {
+
+                    Intent intent = new Intent(
+                            requireContext(),
+                            HistoryActivity.class
+                    );
+
+                    startActivity(intent);
+                });
 
         view.findViewById(R.id.btnStatistics)
-                .setOnClickListener(v ->
-                        showPending("Thống kê"));
+                .setOnClickListener(v -> {
+
+                    Intent intent = new Intent(
+                            requireContext(),
+                            StatisticsActivity.class
+                    );
+
+                    startActivity(intent);
+                });
 
         view.findViewById(R.id.btnTheme)
                 .setOnClickListener(v -> {

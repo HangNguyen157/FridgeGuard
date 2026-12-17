@@ -168,6 +168,60 @@ public class ReminderActivity extends AppCompatActivity {
 
     private void saveSettings() {
 
+        if (switchReminder.isChecked()
+                && android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(
+                android.Manifest.permission.POST_NOTIFICATIONS
+        ) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+
+            requestPermissions(
+                    new String[]{
+                            android.Manifest.permission.POST_NOTIFICATIONS
+                    },
+                    1002
+            );
+
+            return;
+        }
+
+        finishSavingReminder();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(
+            int requestCode,
+            String[] permissions,
+            int[] grantResults) {
+
+        super.onRequestPermissionsResult(
+                requestCode, permissions, grantResults
+        );
+
+        if (requestCode == 1002) {
+
+            boolean granted = grantResults.length > 0
+                    && grantResults[0] ==
+                    android.content.pm.PackageManager.PERMISSION_GRANTED;
+
+            if (!granted) {
+
+                switchReminder.setChecked(false);
+
+                Toast.makeText(
+                        this,
+                        "Chua co quyen thong bao. Hay cap quyen trong cai dat dien thoai.",
+                        Toast.LENGTH_LONG
+                ).show();
+
+                return;
+            }
+
+            finishSavingReminder();
+        }
+    }
+
+    private void finishSavingReminder() {
+
         ReminderManager.saveSettings(
                 this,
                 switchReminder.isChecked(),

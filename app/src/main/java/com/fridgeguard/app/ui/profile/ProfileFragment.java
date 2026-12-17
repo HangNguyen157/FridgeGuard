@@ -52,6 +52,17 @@ public class ProfileFragment extends Fragment {
             return;
         }
 
+        view.findViewById(R.id.btnAccountInfo)
+                .setOnClickListener(v -> {
+
+                    Intent intent = new Intent(
+                            requireContext(),
+                            AccountActivity.class
+                    );
+
+                    startActivity(intent);
+                });
+
         view.findViewById(R.id.btnChangePassword)
                 .setOnClickListener(v -> {
 
@@ -154,9 +165,27 @@ public class ProfileFragment extends Fragment {
 
         super.onResume();
 
+        if (!refreshAccountInfo()) {
+            return;
+        }
+
         refreshReminderSwitch();
 
         updateThemeLabel();
+    }
+
+    private boolean refreshAccountInfo() {
+
+        View view = getView();
+
+        if (view == null
+                || sessionManager == null
+                || userDAO == null) {
+
+            return false;
+        }
+
+        return loadUser(view);
     }
 
     private void refreshReminderSwitch() {

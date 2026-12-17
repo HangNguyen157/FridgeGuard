@@ -86,6 +86,42 @@
 
         </LinearLayout>
 
+        <!-- Account information -->
+
+        <LinearLayout
+            android:id="@+id/btnAccountInfo"
+            style="@style/Widget.FridgeGuard.ProfileRow">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_nav_profile"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Th&#244;ng tin t&#224;i kho&#7843;n"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:text="H&#7891; s&#417; tr&#234;n thi&#7871;t b&#7883;"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_profile_chevron"
+                app:tint="@color/fg_text_secondary"/>
+
+        </LinearLayout>
+
         <!-- Doi mat khau -->
 
         <LinearLayout

@@ -3,6 +3,9 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"/>
+
     <application
         android:name=".FridgeGuardApplication"
         android:allowBackup="true"
@@ -44,9 +47,11 @@
 
             <intent-filter>
 
-                <action android:name="android.intent.action.MAIN"/>
+                <action
+                    android:name="android.intent.action.MAIN"/>
 
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <category
+                    android:name="android.intent.category.LAUNCHER"/>
 
             </intent-filter>
 
@@ -63,6 +68,11 @@
         <activity
             android:name=".ui.profile.StatisticsActivity"
             android:exported="false"/>
+
+        <activity
+            android:name=".ui.profile.AccountActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
 
     </application>
 

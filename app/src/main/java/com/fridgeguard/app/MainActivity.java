@@ -44,6 +44,10 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
+        com.fridgeguard.app.utils.ReminderManager.schedule(this);
+
+        requestReminderPermission();
+
         applyWindowInsets();
 
         bottomNavigation =
@@ -77,6 +81,39 @@ public class MainActivity extends AppCompatActivity {
 
         if (savedInstanceState == null) {
             showFragment(new HomeFragment());
+        }
+    }
+
+    private void requestReminderPermission() {
+
+        if (!com.fridgeguard.app.utils.ReminderManager.isEnabled(this)) {
+            return;
+        }
+
+        if (android.os.Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(
+                android.Manifest.permission.POST_NOTIFICATIONS
+        ) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+
+            android.content.SharedPreferences prefs =
+                    getSharedPreferences(
+                            "fridgeguard_settings",
+                            MODE_PRIVATE
+                    );
+
+            if (!prefs.getBoolean("notification_permission_asked", false)) {
+
+                prefs.edit()
+                        .putBoolean("notification_permission_asked", true)
+                        .apply();
+
+                requestPermissions(
+                        new String[]{
+                                android.Manifest.permission.POST_NOTIFICATIONS
+                        },
+                        1001
+                );
+            }
         }
     }
 

@@ -1,8 +1,9 @@
-
 package com.fridgeguard.app.session;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+
+import com.fridgeguard.app.utils.ReminderManager;
 
 public class SessionManager {
 
@@ -16,30 +17,39 @@ public class SessionManager {
 
     private final SharedPreferences preferences;
 
+    private final Context context;
+
     public SessionManager(Context context) {
 
-        preferences = context.getApplicationContext()
-                .getSharedPreferences(
-                        PREF_NAME,
-                        Context.MODE_PRIVATE
-                );
+        this.context = context.getApplicationContext();
+
+        preferences = this.context.getSharedPreferences(
+                PREF_NAME,
+                Context.MODE_PRIVATE
+        );
     }
 
-    // Luu phien dang nhap
     public void createSession(long userId) {
 
         if (userId <= 0) {
+
             throw new IllegalArgumentException(
                     "Invalid user ID"
             );
         }
 
-        preferences.edit()
-                .putLong(KEY_USER_ID, userId)
-                .apply();
+        synchronized (ReminderManager.class) {
+
+            ReminderManager.cancel(context);
+
+            preferences.edit()
+                    .putLong(KEY_USER_ID, userId)
+                    .apply();
+
+            ReminderManager.schedule(context);
+        }
     }
 
-    // Lay ID nguoi dung dang dang nhap
     public long getCurrentUserId() {
 
         return preferences.getLong(
@@ -48,17 +58,20 @@ public class SessionManager {
         );
     }
 
-    // Kiem tra trang thai dang nhap
     public boolean isLoggedIn() {
 
         return getCurrentUserId() > 0;
     }
 
-    // Dang xuat
     public void logout() {
 
-        preferences.edit()
-                .remove(KEY_USER_ID)
-                .apply();
+        synchronized (ReminderManager.class) {
+
+            preferences.edit()
+                    .remove(KEY_USER_ID)
+                    .apply();
+
+            ReminderManager.cancel(context);
+        }
     }
 }

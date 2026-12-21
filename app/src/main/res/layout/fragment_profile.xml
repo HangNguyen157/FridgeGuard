@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fg_auth_background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cá nhân"
+            android:textColor="@color/fg_text_primary"
+            android:textSize="26sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Quản lý tài khoản và cài đặt"
+            android:textColor="@color/fg_text_secondary"
+            android:textSize="13sp"/>
+
+        <!-- Tai khoan -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_home_card"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp">
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_local_badge"
+                android:padding="14dp"
+                android:src="@drawable/ic_nav_profile"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvProfileName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/fg_text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tvProfileUsername"
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_local_badge"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="● Tài khoản cục bộ"
+                    android:textColor="@color/fg_auth_link"
+                    android:textSize="10sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Account information -->
+
+        <LinearLayout
+            android:id="@+id/btnAccountInfo"
+            style="@style/Widget.FridgeGuard.ProfileRow">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_nav_profile"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Th&#244;ng tin t&#224;i kho&#7843;n"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:text="H&#7891; s&#417; tr&#234;n thi&#7871;t b&#7883;"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_profile_chevron"
+                app:tint="@color/fg_text_secondary"/>
+
+        </LinearLayout>
+
+        <!-- Doi mat khau -->
+
+        <LinearLayout
+            android:id="@+id/btnChangePassword"
+            style="@style/Widget.FridgeGuard.ProfileRow">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_profile_lock"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Đổi mật khẩu"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:text="Bảo mật tài khoản"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_profile_chevron"
+                app:tint="@color/fg_text_secondary"/>
+
+        </LinearLayout>
+
+        <!-- Nhac han su dung -->
+
+        <LinearLayout
+            android:id="@+id/btnReminderSettings"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="72dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_home_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_profile_bell"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Nhắc hạn sử dụng"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:text="Thông báo thực phẩm sắp hết hạn"/>
+
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switchReminder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="Nhắc hạn sử dụng"/>
+
+        </LinearLayout>
+
+        <!-- Lich su -->
+
+        <LinearLayout
+            android:id="@+id/btnHistory"
+            style="@style/Widget.FridgeGuard.ProfileRow">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_profile_history"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Lịch sử tiêu dùng"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:text="Thực phẩm đã dùng hoặc đã bỏ"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_profile_chevron"
+                app:tint="@color/fg_text_secondary"/>
+
+        </LinearLayout>
+
+        <!-- Thong ke -->
+
+        <LinearLayout
+            android:id="@+id/btnStatistics"
+            style="@style/Widget.FridgeGuard.ProfileRow">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_profile_stats"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Thống kê lãng phí"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:text="Theo dõi việc sử dụng thực phẩm"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_profile_chevron"
+                app:tint="@color/fg_text_secondary"/>
+
+        </LinearLayout>
+
+        <!-- Giao dien -->
+
+        <LinearLayout
+            android:id="@+id/btnTheme"
+            style="@style/Widget.FridgeGuard.ProfileRow">
+
+            <ImageView
+                style="@style/Widget.FridgeGuard.ProfileIcon"
+                android:src="@drawable/ic_profile_theme"
+                app:tint="@color/fg_auth_link"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileTitle"
+                    android:text="Giao diện"/>
+
+                <TextView
+                    style="@style/Widget.FridgeGuard.ProfileSubtitle"
+                    android:id="@+id/tvThemeLabel" android:text="Sáng / Tối / Theo hệ thống"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_profile_chevron"
+                app:tint="@color/fg_text_secondary"/>
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_weight="1"/>
+
+        <!-- Dang xuat -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            style="@style/Widget.FridgeGuard.AuthButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Đăng xuất"
+            android:textColor="@color/fg_error"
+            android:gravity="start|center_vertical"
+            app:backgroundTint="@color/fg_auth_surface"
+            app:strokeColor="@color/fg_error"
+            app:strokeWidth="1dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="FridgeGuard 3.1 · Lưu trữ cục bộ"
+            android:textColor="@color/fg_text_secondary"
+            android:textSize="11sp"/>
+
+    </LinearLayout>
+
+</ScrollView>

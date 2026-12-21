@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Spacing -->
+    <dimen name="fg_space_4">4dp</dimen>
+    <dimen name="fg_space_8">8dp</dimen>
+    <dimen name="fg_space_12">12dp</dimen>
+    <dimen name="fg_space_16">16dp</dimen>
+    <dimen name="fg_space_20">20dp</dimen>
+    <dimen name="fg_space_24">24dp</dimen>
+    <dimen name="fg_space_32">32dp</dimen>
+    <dimen name="fg_space_40">40dp</dimen>
+
+    <!-- Screen -->
+    <dimen name="fg_screen_padding">20dp</dimen>
+    <dimen name="fg_card_padding">16dp</dimen>
+
+    <!-- Corner radius -->
+    <dimen name="fg_radius_small">8dp</dimen>
+    <dimen name="fg_radius_medium">12dp</dimen>
+    <dimen name="fg_radius_large">16dp</dimen>
+    <dimen name="fg_radius_xlarge">24dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="fg_text_display">32sp</dimen>
+    <dimen name="fg_text_headline">24sp</dimen>
+    <dimen name="fg_text_title">20sp</dimen>
+    <dimen name="fg_text_subtitle">16sp</dimen>
+    <dimen name="fg_text_body">14sp</dimen>
+    <dimen name="fg_text_caption">12sp</dimen>
+
+    <!-- Components -->
+    <dimen name="fg_button_height">52dp</dimen>
+    <dimen name="fg_input_height">56dp</dimen>
+    <dimen name="fg_icon_size">24dp</dimen>
+    <dimen name="fg_touch_target">48dp</dimen>
+    <dimen name="fg_border_width">1dp</dimen>
+
+</resources>

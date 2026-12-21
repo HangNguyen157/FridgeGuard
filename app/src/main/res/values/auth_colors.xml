@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="fg_auth_background">#F8FAFC</color>
+    <color name="fg_auth_surface">#FFFFFF</color>
+    <color name="fg_auth_badge">#D1FAE5</color>
+    <color name="fg_auth_link">#047857</color>
+
+</resources>

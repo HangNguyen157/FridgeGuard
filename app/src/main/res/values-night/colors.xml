@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="fg_primary">#34D399</color>
+    <color name="fg_primary_dark">#10B981</color>
+    <color name="fg_on_primary">#052E16</color>
+    <color name="fg_primary_container">#064E3B</color>
+    <color name="fg_on_primary_container">#A7F3D0</color>
+
+    <!-- Background -->
+    <color name="fg_background">#0F172A</color>
+    <color name="fg_surface">#1E293B</color>
+    <color name="fg_surface_variant">#273449</color>
+    <color name="fg_border">#334155</color>
+
+    <!-- Text -->
+    <color name="fg_text_primary">#F1F5F9</color>
+    <color name="fg_text_secondary">#CBD5E1</color>
+    <color name="fg_text_hint">#94A3B8</color>
+
+    <!-- Fresh -->
+    <color name="fg_success">#6EE7B7</color>
+    <color name="fg_success_bg">#064E3B</color>
+
+    <!-- Expiring soon -->
+    <color name="fg_warning">#FCD34D</color>
+    <color name="fg_warning_bg">#451A03</color>
+
+    <!-- Expired -->
+    <color name="fg_error">#FCA5A5</color>
+    <color name="fg_error_bg">#450A0A</color>
+
+    <!-- Categories -->
+    <color name="fg_cool">#7DD3FC</color>
+    <color name="fg_cool_bg">#0C4A6E</color>
+
+    <color name="fg_freezer">#C7D2FE</color>
+    <color name="fg_freezer_bg">#312E81</color>
+
+    <color name="fg_medicine">#F9A8D4</color>
+    <color name="fg_medicine_bg">#831843</color>
+
+    <color name="fg_dry">#FCD34D</color>
+    <color name="fg_dry_bg">#451A03</color>
+
+</resources>

@@ -1,16 +1,20 @@
 package com.fridgeguard.app.ui.home;
 
+import android.content.Intent;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,12 +25,17 @@ import com.fridgeguard.app.R;
 import com.fridgeguard.app.database.dao.ProductDAO;
 import com.fridgeguard.app.model.Product;
 import com.fridgeguard.app.session.SessionManager;
+import com.fridgeguard.app.ui.product.ProductDetailActivity;
+import com.fridgeguard.app.ui.product.ProductFormActivity;
 import com.fridgeguard.app.utils.DateUtils;
 
+import com.google.android.material.textfield.TextInputEditText;
+
+import java.io.File;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.text.DecimalFormat;
 
 public class HomeFragment extends Fragment {
 
@@ -42,9 +51,11 @@ public class HomeFragment extends Fragment {
     private TextView tvDry;
 
     private LinearLayout productList;
+    private TextInputEditText etHomeSearch;
 
     private String selectedCategory = null;
     private boolean warningOnly = false;
+    private String searchKeyword = "";
 
     private final DecimalFormat quantityFormat =
             new DecimalFormat("0.##");
@@ -72,26 +83,40 @@ public class HomeFragment extends Fragment {
         tvDry = view.findViewById(R.id.tvDry);
 
         productList = view.findViewById(R.id.productList);
+        etHomeSearch = view.findViewById(R.id.etHomeSearch);
 
-        tvCool.setOnClickListener(v ->
-                filterCategory(Product.COOL));
+        tvCool.setOnClickListener(v -> filterCategory(Product.COOL));
+        tvFreezer.setOnClickListener(v -> filterCategory(Product.FREEZER));
+        tvMedicine.setOnClickListener(v -> filterCategory(Product.MEDICINE));
+        tvDry.setOnClickListener(v -> filterCategory(Product.DRY));
 
-        tvFreezer.setOnClickListener(v ->
-                filterCategory(Product.FREEZER));
+        if (etHomeSearch != null) {
+            etHomeSearch.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
 
-        tvMedicine.setOnClickListener(v ->
-                filterCategory(Product.MEDICINE));
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    searchKeyword = s != null ? s.toString().trim() : "";
+                    if (getView() != null && productDAO != null) {
+                        loadDashboard();
+                    }
+                }
 
-        tvDry.setOnClickListener(v ->
-                filterCategory(Product.DRY));
+                @Override
+                public void afterTextChanged(Editable s) {
+                }
+            });
+        }
 
-        view.findViewById(R.id.btnAddProduct)
-                .setOnClickListener(v ->
-                        Toast.makeText(
-                                requireContext(),
-                                "Chức năng thêm thực phẩm sẽ được tích hợp",
-                                Toast.LENGTH_SHORT
-                        ).show());
+        view.findViewById(R.id.btnAddProduct).setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), ProductFormActivity.class);
+            if (selectedCategory != null) {
+                intent.putExtra(ProductFormActivity.EXTRA_PRESET_CATEGORY, selectedCategory);
+            }
+            startActivity(intent);
+        });
 
         loadDashboard();
     }
@@ -113,8 +138,7 @@ public class HomeFragment extends Fragment {
             return;
         }
 
-        List<Product> products =
-                productDAO.getActiveProducts(userId);
+        List<Product> products = productDAO.getActiveProducts(userId);
 
         int cool = 0;
         int freezer = 0;
@@ -145,8 +169,7 @@ public class HomeFragment extends Fragment {
                     break;
             }
 
-            long daysLeft =
-                    DateUtils.daysLeft(product.getExpireDate());
+            long daysLeft = DateUtils.daysLeft(product.getExpireDate());
 
             if (daysLeft < 0) {
                 expired++;
@@ -161,13 +184,14 @@ public class HomeFragment extends Fragment {
                 expired
         );
 
+        boolean dark = isDarkMode();
+
         updateCategory(
                 tvCool,
                 "Ngăn mát",
                 cool,
                 "COOL",
-                "#E0F2FE",
-                "#0369A1"
+                dark ? "#38BDF8" : "#0369A1"
         );
 
         updateCategory(
@@ -175,8 +199,7 @@ public class HomeFragment extends Fragment {
                 "Ngăn đông",
                 freezer,
                 "FREEZER",
-                "#CFFAFE",
-                "#155E75"
+                dark ? "#22D3EE" : "#0E7490"
         );
 
         updateCategory(
@@ -184,8 +207,7 @@ public class HomeFragment extends Fragment {
                 "Tủ thuốc",
                 medicine,
                 "MEDICINE",
-                "#FCE7F3",
-                "#9D174D"
+                dark ? "#F472B6" : "#BE185D"
         );
 
         updateCategory(
@@ -193,11 +215,15 @@ public class HomeFragment extends Fragment {
                 "Đồ khô",
                 dry,
                 "DRY",
-                "#FEF3C7",
-                "#92400E"
+                dark ? "#FBBF24" : "#B45309"
         );
 
-        renderProducts(products);
+        List<Product> listForRender = products;
+        if (!searchKeyword.isEmpty()) {
+            listForRender = productDAO.search(userId, searchKeyword);
+        }
+
+        renderProducts(listForRender);
     }
 
     private void updateSummary(
@@ -206,8 +232,7 @@ public class HomeFragment extends Fragment {
             int expired
     ) {
 
-        LinearLayout parent =
-                (LinearLayout) tvTotalProducts.getParent();
+        LinearLayout parent = (LinearLayout) tvTotalProducts.getParent();
 
         tvTotalProducts.setVisibility(View.GONE);
         tvExpirySummary.setVisibility(View.GONE);
@@ -224,8 +249,7 @@ public class HomeFragment extends Fragment {
             parent.removeView(oldLink);
         }
 
-        LinearLayout badges =
-                new LinearLayout(requireContext());
+        LinearLayout badges = new LinearLayout(requireContext());
 
         badges.setTag("summary_badges");
         badges.setOrientation(LinearLayout.HORIZONTAL);
@@ -237,7 +261,6 @@ public class HomeFragment extends Fragment {
                 );
 
         badgeParams.topMargin = dp(12);
-
         badges.setLayoutParams(badgeParams);
 
         addSummaryBadge(
@@ -263,8 +286,7 @@ public class HomeFragment extends Fragment {
 
         parent.addView(badges);
 
-        TextView warningLink =
-                new TextView(requireContext());
+        TextView warningLink = new TextView(requireContext());
 
         warningLink.setTag("warning_link");
 
@@ -284,10 +306,8 @@ public class HomeFragment extends Fragment {
         warningLink.setPadding(0, dp(10), 0, 0);
 
         warningLink.setOnClickListener(v -> {
-
             warningOnly = !warningOnly;
             selectedCategory = null;
-
             loadDashboard();
         });
 
@@ -301,8 +321,7 @@ public class HomeFragment extends Fragment {
             String foreground
     ) {
 
-        TextView badge =
-                createBadge(text, background, foreground);
+        TextView badge = createBadge(text, background, foreground);
 
         badge.setTextSize(10);
 
@@ -326,8 +345,7 @@ public class HomeFragment extends Fragment {
             String title,
             int count,
             String category,
-            String badgeBackground,
-            String badgeForeground
+            String categoryTextColor
     ) {
 
         android.text.SpannableString text =
@@ -339,21 +357,16 @@ public class HomeFragment extends Fragment {
         int categoryStart = text.length() - category.length();
 
         text.setSpan(
-                new android.text.style.StyleSpan(
-                        Typeface.BOLD
-                ),
+                new android.text.style.StyleSpan(Typeface.BOLD),
                 0,
                 title.length(),
                 0
         );
 
         text.setSpan(
-                new android.text.style.AbsoluteSizeSpan(
-                        12,
-                        true
-                ),
+                new android.text.style.AbsoluteSizeSpan(12, true),
                 secondLine,
-                text.length(),
+                categoryStart,
                 0
         );
 
@@ -370,9 +383,14 @@ public class HomeFragment extends Fragment {
         );
 
         text.setSpan(
-                new android.text.style.BackgroundColorSpan(
-                        Color.parseColor(badgeBackground)
-                ),
+                new android.text.style.AbsoluteSizeSpan(13, true),
+                categoryStart,
+                text.length(),
+                0
+        );
+
+        text.setSpan(
+                new android.text.style.StyleSpan(Typeface.BOLD),
                 categoryStart,
                 text.length(),
                 0
@@ -380,7 +398,7 @@ public class HomeFragment extends Fragment {
 
         text.setSpan(
                 new android.text.style.ForegroundColorSpan(
-                        Color.parseColor(badgeForeground)
+                        Color.parseColor(categoryTextColor)
                 ),
                 categoryStart,
                 text.length(),
@@ -397,8 +415,7 @@ public class HomeFragment extends Fragment {
 
         if (category.equals(selectedCategory)) {
 
-            GradientDrawable selected =
-                    new GradientDrawable();
+            GradientDrawable selected = new GradientDrawable();
 
             selected.setColor(
                     ContextCompat.getColor(
@@ -421,9 +438,7 @@ public class HomeFragment extends Fragment {
 
         } else {
 
-            view.setBackgroundResource(
-                    R.drawable.bg_home_card
-            );
+            view.setBackgroundResource(R.drawable.bg_home_card);
         }
     }
 
@@ -447,22 +462,22 @@ public class HomeFragment extends Fragment {
         if (products.isEmpty()) {
 
             showEmptyState(
-                    "Bắt đầu thêm thực phẩm",
-                    "Tủ lạnh của bạn chưa có thực phẩm."
+                    !searchKeyword.isEmpty()
+                            ? "Không tìm thấy kết quả"
+                            : "Bắt đầu thêm thực phẩm",
+                    !searchKeyword.isEmpty()
+                            ? "Không có thực phẩm nào phù hợp với từ khóa \"" + searchKeyword + "\"."
+                            : "Tủ lạnh của bạn chưa có thực phẩm."
             );
 
             return;
         }
 
-        List<Product> visibleProducts =
-                new ArrayList<>();
+        List<Product> visibleProducts = new ArrayList<>();
 
         for (Product product : products) {
 
-            long days =
-                    DateUtils.daysLeft(
-                            product.getExpireDate()
-                    );
+            long days = DateUtils.daysLeft(product.getExpireDate());
 
             if (warningOnly) {
 
@@ -472,18 +487,17 @@ public class HomeFragment extends Fragment {
 
             } else if (selectedCategory != null) {
 
-                if (selectedCategory.equals(
-                        product.getCategory())) {
-
+                if (selectedCategory.equals(product.getCategory())) {
                     visibleProducts.add(product);
                 }
 
+            } else if (!searchKeyword.isEmpty()) {
+
+                visibleProducts.add(product);
+
             } else {
 
-                if (days >= 0
-                        && !Product.MEDICINE.equals(
-                        product.getCategory())) {
-
+                if (days >= 0 && !Product.MEDICINE.equals(product.getCategory())) {
                     visibleProducts.add(product);
                 }
             }
@@ -510,7 +524,7 @@ public class HomeFragment extends Fragment {
 
         int limit = visibleProducts.size();
 
-        if (selectedCategory == null && !warningOnly) {
+        if (selectedCategory == null && !warningOnly && searchKeyword.isEmpty()) {
             limit = Math.min(limit, 2);
         }
 
@@ -527,14 +541,10 @@ public class HomeFragment extends Fragment {
                 false
         );
 
-        TextView name =
-                item.findViewById(R.id.tvProductName);
-
-        TextView quantity =
-                item.findViewById(R.id.tvProductQuantity);
-
-        TextView status =
-                item.findViewById(R.id.tvProductStatus);
+        TextView name = item.findViewById(R.id.tvProductName);
+        TextView quantity = item.findViewById(R.id.tvProductQuantity);
+        TextView status = item.findViewById(R.id.tvProductStatus);
+        ImageView imgThumb = item.findViewById(R.id.imgProductThumb);
 
         name.setText(product.getName());
 
@@ -544,11 +554,28 @@ public class HomeFragment extends Fragment {
                         + product.getUnit()
         );
 
-        long days =
-                DateUtils.daysLeft(
-                        product.getExpireDate()
-                );
+        if (imgThumb != null) {
+            String path = product.getImagePath();
+            if (path != null && !path.isEmpty()) {
+                File file = new File(path);
+                if (file.exists()) {
+                    Bitmap bitmap = loadSampledBitmapFromFile(path, 100, 100);
+                    if (bitmap != null) {
+                        imgThumb.setImageBitmap(bitmap);
+                        imgThumb.clearColorFilter();
+                        imgThumb.setPadding(0, 0, 0, 0);
+                    } else {
+                        imgThumb.setImageResource(R.drawable.ic_nav_fridge);
+                    }
+                } else {
+                    imgThumb.setImageResource(R.drawable.ic_nav_fridge);
+                }
+            } else {
+                imgThumb.setImageResource(R.drawable.ic_nav_fridge);
+            }
+        }
 
+        long days = DateUtils.daysLeft(product.getExpireDate());
         boolean dark = isDarkMode();
 
         if (days < 0) {
@@ -581,7 +608,42 @@ public class HomeFragment extends Fragment {
             );
         }
 
+        item.setOnClickListener(v -> {
+            Intent intent = new Intent(requireContext(), ProductDetailActivity.class);
+            intent.putExtra(ProductDetailActivity.EXTRA_PRODUCT_ID, product.getId());
+            startActivity(intent);
+        });
+
         productList.addView(item);
+    }
+
+    private Bitmap loadSampledBitmapFromFile(String path, int reqWidth, int reqHeight) {
+        try {
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(path, options);
+
+            options.inSampleSize = calculateInSampleSize(options, reqWidth, reqHeight);
+            options.inJustDecodeBounds = false;
+            return BitmapFactory.decodeFile(path, options);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private int calculateInSampleSize(BitmapFactory.Options options, int reqWidth, int reqHeight) {
+        final int height = options.outHeight;
+        final int width = options.outWidth;
+        int inSampleSize = 1;
+
+        if (height > reqHeight || width > reqWidth) {
+            final int halfHeight = height / 2;
+            final int halfWidth = width / 2;
+            while ((halfHeight / inSampleSize) >= reqHeight && (halfWidth / inSampleSize) >= reqWidth) {
+                inSampleSize *= 2;
+            }
+        }
+        return inSampleSize;
     }
 
     private void showEmptyState(
@@ -589,8 +651,7 @@ public class HomeFragment extends Fragment {
             String description
     ) {
 
-        LinearLayout empty =
-                new LinearLayout(requireContext());
+        LinearLayout empty = new LinearLayout(requireContext());
 
         empty.setOrientation(LinearLayout.VERTICAL);
         empty.setGravity(Gravity.CENTER);
@@ -601,9 +662,7 @@ public class HomeFragment extends Fragment {
                 dp(24)
         );
 
-        ImageView icon =
-                new ImageView(requireContext());
-
+        ImageView icon = new ImageView(requireContext());
         icon.setImageResource(R.drawable.ic_nav_fridge);
 
         icon.setColorFilter(
@@ -637,8 +696,7 @@ public class HomeFragment extends Fragment {
                 )
         );
 
-        TextView heading =
-                new TextView(requireContext());
+        TextView heading = new TextView(requireContext());
 
         heading.setText(title);
         heading.setTextSize(18);
@@ -660,8 +718,7 @@ public class HomeFragment extends Fragment {
 
         empty.addView(heading);
 
-        TextView subtitle =
-                new TextView(requireContext());
+        TextView subtitle = new TextView(requireContext());
 
         subtitle.setText(description);
         subtitle.setTextSize(13);
@@ -685,8 +742,7 @@ public class HomeFragment extends Fragment {
             String foreground
     ) {
 
-        TextView badge =
-                new TextView(requireContext());
+        TextView badge = new TextView(requireContext());
 
         badge.setTextSize(10);
 
@@ -735,8 +791,7 @@ public class HomeFragment extends Fragment {
             int radius
     ) {
 
-        GradientDrawable drawable =
-                new GradientDrawable();
+        GradientDrawable drawable = new GradientDrawable();
 
         drawable.setColor(Color.parseColor(color));
         drawable.setCornerRadius(dp(radius));

@@ -9,10 +9,14 @@
     android:orientation="horizontal"
     android:padding="12dp">
 
-    <View
+    <ImageView
+        android:id="@+id/imgProductThumb"
         android:layout_width="46dp"
         android:layout_height="46dp"
-        android:background="@drawable/bg_home_thumbnail"/>
+        android:background="@drawable/bg_home_thumbnail"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_nav_fridge"
+        android:padding="6dp"/>
 
     <LinearLayout
         android:layout_width="0dp"

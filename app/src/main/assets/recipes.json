@@ -1,0 +1,85 @@
+
+[
+  {
+    "recipe_id": "R001",
+    "name": "Trứng sốt cà chua",
+    "servings": 2,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "ingredient_id": "egg",
+        "name": "Trứng gà",
+        "quantity": 2,
+        "unit": "quả"
+      },
+      {
+        "ingredient_id": "tomato",
+        "name": "Cà chua",
+        "quantity": 200,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đánh trứng, cắt cà chua.",
+      "Xào cà chua, thêm trứng, nấu chín."
+    ]
+  },
+  {
+    "recipe_id": "R002",
+    "name": "Canh rau củ",
+    "servings": 2,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "ingredient_id": "tomato",
+        "name": "Cà chua",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "carrot",
+        "name": "Cà rốt",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "mustard_greens",
+        "name": "Rau cải",
+        "quantity": 100,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Rửa sạch và cắt nhỏ rau củ.",
+      "Đun nước, cho cà rốt vào nấu.",
+      "Thêm cà chua và rau cải.",
+      "Nấu chín và nêm gia vị vừa ăn."
+    ]
+  },
+  {
+    "recipe_id": "R003",
+    "name": "Cơm chiên trứng",
+    "servings": 2,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "ingredient_id": "rice",
+        "name": "Gạo",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "ingredient_id": "egg",
+        "name": "Trứng gà",
+        "quantity": 2,
+        "unit": "quả"
+      }
+    ],
+    "steps": [
+      "Nấu gạo thành cơm.",
+      "Đánh đều trứng gà.",
+      "Chiên cơm cùng trứng đến khi chín.",
+      "Nêm gia vị và thưởng thức."
+    ]
+  }
+]

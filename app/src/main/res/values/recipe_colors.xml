@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="rs_primary">#10B981</color>
+    <color name="rs_primary_dark">#047857</color>
+    <color name="rs_on_primary">#052E16</color>
+    <color name="rs_banner">#065F46</color>
+    <color name="rs_banner_text">#FFFFFF</color>
+    <color name="rs_banner_subtext">#D1FAE5</color>
+    <color name="rs_background">#F8FAFC</color>
+    <color name="rs_surface">#FFFFFF</color>
+    <color name="rs_border">#E2E8F0</color>
+    <color name="rs_text_primary">#0F172A</color>
+    <color name="rs_text_secondary">#475569</color>
+    <color name="rs_success_bg">#D1FAE5</color>
+    <color name="rs_success">#047857</color>
+    <color name="rs_warning_bg">#FEF3C7</color>
+    <color name="rs_warning">#B45309</color>
+    <color name="rs_error_bg">#FEE2E2</color>
+    <color name="rs_error">#B91C1C</color>
+
+</resources>

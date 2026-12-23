@@ -1,9 +1,9 @@
+
 package com.fridgeguard.app;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -16,6 +16,9 @@ import com.fridgeguard.app.session.SessionManager;
 import com.fridgeguard.app.ui.auth.WelcomeActivity;
 import com.fridgeguard.app.ui.home.HomeFragment;
 import com.fridgeguard.app.ui.profile.ProfileFragment;
+import com.fridgeguard.app.ui.recipe.RecipeFragment;
+import com.fridgeguard.app.ui.shopping.ShoppingFragment;
+import com.fridgeguard.app.utils.ReminderManager;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -44,14 +47,11 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
-        com.fridgeguard.app.utils.ReminderManager.schedule(this);
-
+        ReminderManager.schedule(this);
         requestReminderPermission();
-
         applyWindowInsets();
 
-        bottomNavigation =
-                findViewById(R.id.bottomNavigation);
+        bottomNavigation = findViewById(R.id.bottomNavigation);
 
         bottomNavigation.setOnItemSelectedListener(item -> {
 
@@ -62,18 +62,20 @@ public class MainActivity extends AppCompatActivity {
                 showFragment(new HomeFragment());
                 return true;
 
+            } else if (id == R.id.nav_recipe) {
+
+                showFragment(new RecipeFragment());
+                return true;
+
+            } else if (id == R.id.nav_shopping) {
+
+                showFragment(new ShoppingFragment());
+                return true;
+
             } else if (id == R.id.nav_profile) {
 
                 showFragment(new ProfileFragment());
                 return true;
-
-            } else if (id == R.id.nav_recipe) {
-
-                showPending("Hôm nay ăn gì?");
-
-            } else if (id == R.id.nav_shopping) {
-
-                showPending("Đi chợ");
             }
 
             return false;
@@ -86,7 +88,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void requestReminderPermission() {
 
-        if (!com.fridgeguard.app.utils.ReminderManager.isEnabled(this)) {
+        if (!ReminderManager.isEnabled(this)) {
             return;
         }
 
@@ -101,10 +103,12 @@ public class MainActivity extends AppCompatActivity {
                             MODE_PRIVATE
                     );
 
-            if (!prefs.getBoolean("notification_permission_asked", false)) {
+            if (!prefs.getBoolean(
+                    "notification_permission_asked", false)) {
 
                 prefs.edit()
-                        .putBoolean("notification_permission_asked", true)
+                        .putBoolean(
+                                "notification_permission_asked", true)
                         .apply();
 
                 requestPermissions(
@@ -124,7 +128,6 @@ public class MainActivity extends AppCompatActivity {
 
         if (current != null
                 && current.getClass() == fragment.getClass()) {
-
             return;
         }
 
@@ -135,15 +138,6 @@ public class MainActivity extends AppCompatActivity {
                         fragment
                 )
                 .commit();
-    }
-
-    private void showPending(String name) {
-
-        Toast.makeText(
-                this,
-                name + " chưa được tích hợp",
-                Toast.LENGTH_SHORT
-        ).show();
     }
 
     private void applyWindowInsets() {
